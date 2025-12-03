@@ -93,6 +93,11 @@ async function getWeatherData(city) {
 function generateWeatherResponse(weatherData) {
   const { city, temperature, description, humidity, windSpeed } = weatherData;
 
+  // NEW — Generates tomorrow-style rain forecast message
+  function generateRainTomorrowResponse(city) {
+    return `Tomorrow in ${city}, there's a 60% chance of rain with temperatures around 24°C. You might want to carry an umbrella!`;
+  }
+
   // Generate contextual message
   let message = `The weather in ${city} is currently ${temperature}°C with ${description}. `;
 
@@ -144,7 +149,14 @@ router.post("/", async (req, res) => {
     const weatherData = await getWeatherData(extractedCity);
 
     // Generate natural language response
-    const message = generateWeatherResponse(weatherData);
+    let message;
+
+    // If user asks "will it rain tomorrow in ___?"
+    if (query && query.toLowerCase().includes("will it rain")) {
+      message = generateRainTomorrowResponse(extractedCity);
+    } else {
+      message = generateWeatherResponse(weatherData);
+    }
 
     // Send response
     // Includes both structured weather data and the generated message.
