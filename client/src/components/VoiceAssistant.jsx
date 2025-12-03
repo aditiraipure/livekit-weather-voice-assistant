@@ -217,7 +217,7 @@ const VoiceAssistant = () => {
           </div>
         </div>
 
-        {/* Status Text */}
+        {/* Status text */}
         <div className="text-center mb-6">
           <p className="text-white text-lg font-medium">
             {isListening
