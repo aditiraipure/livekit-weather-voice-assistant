@@ -1,0 +1,26 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "weather",
+    "voice",
+    "assistant",
+    "livekit"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@livekit/components-react": "^2.9.16",
+    "axios": "^1.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "livekit-server-sdk": "^2.0.0"
+  }
+}
